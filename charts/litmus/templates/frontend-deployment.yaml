@@ -33,6 +33,9 @@ spec:
         {{- include "litmus-portal.podannotations.frontend" . | indent 8 }}
       {{- end}}
     spec:
+      {{- with .Values.portal.frontend.serviceAccountName }}
+      serviceAccountName: {{ . }}
+      {{- end }}
       automountServiceAccountToken: {{ .Values.portal.frontend.automountServiceAccountToken }}
       {{- if .Values.image.imagePullSecrets }}
       imagePullSecrets:

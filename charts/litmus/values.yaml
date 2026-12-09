@@ -121,6 +121,10 @@ portal:
     ##     rollingUpdate:
     ##       maxSurge: 1
     ##       maxUnavailable: 25%
+    # -- serviceAccountName of the frontend pod. When set, the pod runs with this
+    #    ServiceAccount instead of the namespace default, which is what defines its
+    #    workload identity for service-mesh authorization (<trustDomain>/ns/<ns>/sa/<name>).
+    serviceAccountName: ""
     automountServiceAccountToken: false
     # securityContext:
     #   runAsUser: 2000
